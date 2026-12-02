@@ -291,6 +291,7 @@ function init() {
   $('bw-info').addEventListener('click', () => { const b = BW_TEXT[lang()]; showInfo(b[4], b[5], []); });
 
   syncOptionalFields();
+  $('empty-lang').appendChild(document.querySelector('.lang-select'));
   updateLanguage();
   $('result').textContent = ui('initial');
 }
@@ -447,6 +448,7 @@ function clearResults(message) {
   $('chart-page').hidden = true;
   $('empty').hidden = false;
   $('description').hidden = !$('empty').hidden;
+  $('empty-lang').appendChild(document.querySelector('.lang-select'));
   $('step4').parentElement.classList.toggle('pending', true);
   drawSchematic(null);
   Plotly.purge('plot-bw');
@@ -615,6 +617,7 @@ function displayDesign(diameter, tube) {
   state.shown = [diameter, tube];
   $('empty').hidden = true;
   $('description').hidden = !$('empty').hidden;
+  document.querySelector('.main-header').appendChild(document.querySelector('.lang-select'));
   $('step4').parentElement.classList.toggle('pending', false);
   $('chart-page').hidden = false;
   $('chart-page').classList.remove('stale');
