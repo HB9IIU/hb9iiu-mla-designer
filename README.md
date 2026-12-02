@@ -1,6 +1,6 @@
 # HB9IIU MLA Designer
 
-A browser-based designer for single-turn circular magnetic loop antennas, based on equations described by [VK3CPU](https://miguelvaca.github.io/vk3cpu/magloop_equations.html). English, French, German and Italian.
+A browser-based designer for single-turn circular magnetic loop antennas, using the same formulae as described by [VK3CPU](https://miguelvaca.github.io/vk3cpu/magloop_equations.html). English, French, German and Italian.
 
 **Use it online: https://hb9iiu.github.io/hb9iiu-mla-designer/**
 
