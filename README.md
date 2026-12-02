@@ -6,6 +6,16 @@ A browser-based designer for single-turn circular magnetic loop antennas, based 
 
 ![HB9IIU MLA Designer: a 40–20 m loop design](assets/screenshot.png)
 
+**PDF report** for the same design ([download the sample PDF](assets/sample-report.pdf)):
+
+<table>
+  <tr>
+    <td width="33%"><a href="assets/report-page-1.png"><img src="assets/report-page-1.png" alt="Report page 1: inputs, result, efficiency and capacitor voltage charts"></a></td>
+    <td width="33%"><a href="assets/report-page-2.png"><img src="assets/report-page-2.png" alt="Report page 2: loop schematic, dimensions and band table"></a></td>
+    <td width="33%"><a href="assets/report-page-3.png"><img src="assets/report-page-3.png" alt="Report page 3: SWR bandwidth, S11 curves and bandwidth table"></a></td>
+  </tr>
+</table>
+
 ## Run
 
 Use the link above, or download the files and open `index.html` in a browser. No installation or internet connection is needed: Plotly is bundled in the folder.
@@ -67,7 +77,7 @@ Comments, remarks, bug reports and ideas are welcome: please [open an issue](htt
 ## Files
 
 - `index.html`, `style.css`: page and layout
-- `assets/`: logo, capacitor photos and README screenshot
+- `assets/`: logo, capacitor photos, README screenshot and sample PDF report
 - `app.js`: user interface, design search, charts
 - `model.js`: loop equations
 - `translations.js`, `text-review.js`: texts and reviewed wording in four languages
