@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HB9IIU MLA Designer</title>
+  <link rel="icon" href="assets/hb9iiu_logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="plotly-2.35.2.min.js" charset="utf-8"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="assets/hb9iiu_logo.svg" alt="" width="48" height="48">
+      <span>HB9IIU MLA Designer</span>
+    </div>
+    <p class="muted" id="subtitle"></p>
+    <div class="step"><span class="step-num">1</span><span class="step-title" id="step1"></span></div>
+    <div class="mode-switch" role="group">
+      <button type="button" data-mode="design" class="active" id="mode-design"></button>
+      <button type="button" data-mode="analyse" id="mode-analyse"></button>
+    </div>
+    <h2 id="heading" hidden></h2>
+    <p class="muted small" id="intro"></p>
+
+    <div class="step"><span class="step-num">2</span><span class="step-title" id="step2"></span></div>
+
+    <form id="form" class="form" onsubmit="return false">
+      <label for="frequency" id="lbl-frequency"></label>
+      <select id="frequency"></select>
+
+      <label for="highest" id="lbl-highest"></label>
+      <select id="highest"></select>
+
+      <span class="label-with-info"><label for="cap-min" id="lbl-cap-min"></label><button type="button" class="info" id="cap-min-info">i</button></span>
+      <div class="unit"><input type="number" id="cap-min" min="0" max="500" step="1" value="15"><span>pF</span></div>
+
+      <label for="loop-diameter" id="lbl-loop-diameter" class="analyse-only"></label>
+      <div class="unit analyse-only"><input type="number" id="loop-diameter" min="0.05" max="30" step="0.01" value="1"><span>m</span></div>
+
+      <label for="tube-diameter" id="lbl-tube-diameter" class="analyse-only"></label>
+      <div class="unit analyse-only"><input type="number" id="tube-diameter" min="1" max="200" step="any" value="22"><span>mm</span></div>
+
+      <span class="label-with-info design-only"><label for="max-circ" id="lbl-max-circ"></label><button type="button" class="info" id="max-circ-info">i</button></span>
+      <select id="max-circ" class="design-only">
+        <option value="0.1"></option>
+        <option value="0.25" selected></option>
+      </select>
+
+      <label for="size-limit" id="lbl-size-limit" class="design-only"></label>
+      <input type="checkbox" id="size-limit" class="design-only">
+
+      <label for="max-diameter" id="lbl-max-diameter" class="design-only"></label>
+      <div class="unit design-only"><input type="number" id="max-diameter" min="0.05" max="30" step="0.01" value="1.5" disabled><span>m</span></div>
+
+      <label for="material" id="lbl-material"></label>
+      <select id="material">
+        <option value="0"></option>
+        <option value="1"></option>
+      </select>
+
+      <label for="max-tube" id="lbl-max-tube" class="design-only"></label>
+      <select id="max-tube" class="design-only"></select>
+
+      <label for="custom-tube" id="lbl-custom-tube" class="design-only"></label>
+      <div class="unit design-only"><input type="number" id="custom-tube" min="1" max="200" step="0.5" value="22" disabled><span>mm</span></div>
+
+      <span class="label-with-info"><label for="loss" id="lbl-loss"></label><button type="button" class="info" id="loss-info">i</button></span>
+      <div class="unit"><input type="number" id="loss" min="0" max="10000" step="1" value="25"><span>mΩ</span></div>
+
+      <label for="power" id="lbl-power"></label>
+      <div class="unit"><input type="number" id="power" min="1" max="1500" step="10" value="100"><span>W</span></div>
+    </form>
+
+    <p class="muted small" id="loss-note"></p>
+    <div class="step"><span class="step-num">3</span><span class="step-title" id="step3"></span></div>
+    <button type="button" class="primary design-only" id="find"></button>
+    <p class="box result" id="result" aria-live="polite"></p>
+    <button type="button" class="secondary design-only" id="analyse-this" hidden></button>
+    <p class="box small design-only" id="explanation"></p>
+    <p class="small app-footer" id="app-footer"></p>
+  </aside>
+
+  <main class="main">
+    <div class="main-header">
+      <div class="step pending"><span class="step-num">4</span><span class="step-title" id="step4"></span></div>
+      <label class="lang-select">
+        <span aria-hidden="true">🌐</span>
+        <select id="language" aria-label="Language">
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+          <option value="it">Italiano</option>
+        </select>
+      </label>
+    </div>
+    <h1 id="chart-title" hidden></h1>
+    <!-- Filled just before printing: the first page of the PDF report. -->
+    <section id="print-report" class="print-only">
+      <h1 id="report-title"></h1>
+      <p id="report-date"></p>
+      <div class="report-grid">
+        <div><h2 id="report-inputs-title"></h2><table id="report-inputs"></table></div>
+        <div><h2 id="report-result-title"></h2><p id="report-result"></p></div>
+      </div>
+    </section>
+    <p class="muted" id="description" hidden></p>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" class="tab active" data-tab="tab-chart" id="tabbtn-chart"></button>
+      <button role="tab" class="tab" data-tab="tab-bw" id="tabbtn-bw"></button>
+      <button role="tab" class="tab" data-tab="tab-theory" id="tabbtn-theory"></button>
+    </div>
+
+    <section class="pane" id="tab-chart">
+      <div class="empty" id="empty">
+        <div class="empty-title" id="empty-title"></div>
+        <div class="muted" id="empty-description"></div>
+        <div class="welcome">
+          <p class="welcome-lead" id="welcome-lead"></p>
+          <div class="welcome-points" id="welcome-points"></div>
+          <p class="welcome-note" id="welcome-note"></p>
+        </div>
+      </div>
+      <div class="chart-page" id="chart-page" hidden>
+        <div class="plots">
+          <div id="plot-eff" class="plot plot-main"></div>
+          <h3 id="voltage-title"></h3>
+          <div id="plot-voltage" class="plot plot-small"></div>
+          <p class="voltage-max" id="voltage-max"></p>
+          <p class="muted small" id="voltage-note"></p>
+        </div>
+        <div class="table-wrap">
+          <div class="report-row"><button type="button" class="secondary" id="pdf-report"></button></div>
+          <figure class="loop-figure">
+            <svg id="schematic" class="loop-icon" viewBox="-10 -22 220 216" role="img"></svg>
+            <figcaption id="loop-dims"></figcaption>
+          </figure>
+          <table id="band-table">
+            <thead><tr><th id="th-band"></th><th>MHz ≈</th><th id="th-eff"></th><th>dB</th><th>pF</th><th>kV peak</th><th id="th-amps">A RMS</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <button type="button" class="link" id="all-bands"></button>
+          <div class="table-legend">
+            <div><b class="beyond-mark">■</b><span id="legend-star"></span></div>
+            <div><b>—</b><span id="legend-dash"></span></div>
+            <div><b class="cap-low">pF</b><span id="legend-cap-low"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pane" id="tab-bw" hidden>
+      <div class="bw-page">
+        <div class="bw-plots">
+          <p class="muted small" id="bw-intro"></p>
+          <div id="plot-bw" class="plot plot-half"></div>
+          <h3 id="s11-title" class="section-title"></h3>
+          <div id="plot-s11" class="plot plot-half"></div>
+        </div>
+        <div class="bw-side">
+          <div class="bw-controls">
+            <label for="swr" id="lbl-swr"></label>
+            <select id="swr">
+              <option value="1.5">1.5:1</option>
+              <option value="2" selected>2:1</option>
+              <option value="3">3:1</option>
+              <option value="3db">−3 dB (f/Q)</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table id="bw-table">
+              <thead><tr><th id="th-bw-band"></th><th>MHz ≈</th><th>Q</th><th>1.5:1</th><th>2:1</th><th>3:1</th><th title="f/Q (VK3CPU)">−3 dB</th></tr></thead>
+              <tbody></tbody>
+            </table>
+            <p class="muted small" id="bw-unit"></p>
+          </div>
+          <p class="muted small" id="bw-note"></p>
+          <p class="muted small" id="s11-note"></p>
+          <div class="bw-buttons">
+            <button type="button" id="bw-info"></button>
+            <button type="button" id="q-info"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pane" id="tab-theory" hidden>
+      <div class="theory" id="theory"></div>
+    </section>
+
+    <p class="print-only report-footer" id="report-footer"></p>
+  </main>
+</div>
+
+<dialog id="dialog">
+  <h3 id="dialog-title"></h3>
+  <div id="dialog-text"></div>
+  <div id="dialog-links" class="links"></div>
+  <form method="dialog"><button class="primary">OK</button></form>
+</dialog>
+
+<script src="translations.js"></script>
+<script src="model.js"></script>
+<script src="theory.js"></script>
+<script src="text-review.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
