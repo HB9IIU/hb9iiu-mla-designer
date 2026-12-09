@@ -10,9 +10,14 @@ A browser-based designer for single-turn circular magnetic loop antennas, using 
 
 <table>
   <tr>
-    <td width="33%"><a href="assets/report-page-1.png"><img src="assets/report-page-1.png" alt="Report page 1: inputs, result, efficiency and capacitor voltage charts"></a></td>
-    <td width="33%"><a href="assets/report-page-2.png"><img src="assets/report-page-2.png" alt="Report page 2: loop schematic, dimensions and band table"></a></td>
+    <td width="33%"><a href="assets/report-page-1.png"><img src="assets/report-page-1.png" alt="Report page 1: inputs, result and efficiency chart"></a></td>
+    <td width="33%"><a href="assets/report-page-2.png"><img src="assets/report-page-2.png" alt="Report page 2: capacitor voltage, loop drawing and band table"></a></td>
     <td width="33%"><a href="assets/report-page-3.png"><img src="assets/report-page-3.png" alt="Report page 3: SWR bandwidth, S11 curves and bandwidth table"></a></td>
+  </tr>
+  <tr>
+    <td width="33%"><a href="assets/report-page-4.png"><img src="assets/report-page-4.png" alt="Report page 4: design trade-offs: efficiency by frequency and by loop diameter, colour-coded matrix"></a></td>
+    <td width="33%"><a href="assets/report-page-5.png"><img src="assets/report-page-5.png" alt="Report page 5: the alternatives in detail"></a></td>
+    <td></td>
   </tr>
 </table>
 
@@ -31,7 +36,10 @@ Use the link above, or download the files and open `index.html` in a browser. No
 - Estimated capacitor voltage (peak and RMS) for the entered transmit power. Compare the **peak** value with the capacitor's rated voltage, with a safety margin
 - Ideal SWR bandwidth and Q per band
 - Tube length and coupling-loop size
-- A PDF report (through the browser's print window)
+- A PDF report (through the browser's print window; untick "Headers and footers" for a cleaner report)
+- **Design trade-offs**: the best loop for every possible highest band, so you can see what you gain in efficiency by giving up the top bands (curves, loop-diameter plot, colour-coded matrix and detail table)
+- An optional capacitor maximum, so you can check hardware you already own
+- A clear explanation of what to change when no loop fits your limits
 - A one-page Theory tab with the formulas used
 
 ## How the design search works

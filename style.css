@@ -272,7 +272,7 @@ button.secondary:hover { background: rgba(71, 196, 186, 0.12); border-color: var
   #tab-bw { break-before: page; }
   .chart-page, .bw-page { display: block; }
   .table-wrap { overflow: visible; break-inside: avoid; }
-  table { font-size: 11px; }
+  table { font-size: 12px; }
   th { border-bottom: 1px solid #999; position: static; }
   td { border-bottom: 1px solid #ddd; }
   tr.beyond td { color: #c2410c !important; }
@@ -287,6 +287,11 @@ button.secondary:hover { background: rgba(71, 196, 186, 0.12); border-color: var
   .loop-icon { width: 180px; }
   .plot { break-inside: avoid; height: auto !important; }
   .section-title, .plots h3 { margin-top: 12px; }
+  /* Keep a heading with what follows it, and a chart with its caption. */
+  h3, .section-title, #trade-print-title { break-after: avoid; }
+  .voltage-max, #voltage-note { break-before: avoid; }
+  #trade-warn-note { break-before: avoid; }
+  .voltage-max { font-size: 13px; }
 
   #print-report h1 { font-size: 20px; margin: 0 0 2px; }
   #report-date { margin: 0 0 10px; }
@@ -294,7 +299,7 @@ button.secondary:hover { background: rgba(71, 196, 186, 0.12); border-color: var
   #print-report h2 { font-size: 14px; margin: 0 0 6px; }
   #report-inputs th { text-align: left; font-weight: normal; border-bottom: 1px solid #ddd; padding: 3px 6px 3px 0; }
   #report-inputs td { text-align: right; font-weight: 600; padding: 3px 0; }
-  #report-result { white-space: pre-line; margin: 0; font-size: 11.5px; }
+  #report-result { white-space: pre-line; margin: 0; font-size: 12.5px; }
   .report-footer { margin-top: 14px; font-size: 10px; }
 }
 
@@ -339,7 +344,8 @@ button.secondary:hover { background: rgba(71, 196, 186, 0.12); border-color: var
   #tab-trade { break-before: page; }
   #trade-intro, #trade-empty { display: none !important; }
   #trade-print-title { font-size: 16px; margin: 0 0 6px; }
-  #trade-matrix td, #trade-table td, #trade-matrix th, #trade-table th { padding: 4px 3px; font-size: 10.5px; }
+  #trade-matrix td, #trade-table td, #trade-matrix th, #trade-table th { padding: 5px 3px; font-size: 11.5px; }
+  #trade-note, #trade-warn-note, #trade-scale { font-size: 11.5px; }
   #trade-matrix td.eff, #trade-matrix td.na, .swatch { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   #trade-matrix td.na { background: #eeeeee !important; color: #777777 !important; }
   #trade-matrix, #trade-table { break-inside: avoid; }
