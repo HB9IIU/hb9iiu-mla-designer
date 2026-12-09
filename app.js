@@ -82,6 +82,31 @@ const UI = {
   warnThick: { en: '⚠ Loop diameter is less than 10× the tube diameter: the thin-conductor approximation is less reliable.', fr: '⚠ Le diamètre de la loop est inférieur à 10 × celui du tube : l’approximation de conducteur fin est moins fiable.', de: '⚠ Der Loop-Durchmesser ist kleiner als das 10-Fache des Rohrdurchmessers: Die Dünnleiter-Näherung ist weniger zuverlässig.', it: '⚠ Il diametro della loop è inferiore a 10 volte quello del tubo: l’approssimazione a conduttore sottile è meno affidabile.' },
   analyseInvalid: { en: 'No valid result for these dimensions. The tube must be much thinner than the loop.', fr: 'Aucun résultat valable pour ces dimensions. Le tube doit être bien plus fin que la loop.', de: 'Kein gültiges Ergebnis für diese Abmessungen. Das Rohr muss deutlich dünner als die Loop sein.', it: 'Nessun risultato valido per queste dimensioni. Il tubo deve essere molto più sottile della loop.' },
   feedback: { en: 'Comments, bugs or ideas? Open an issue on GitHub', fr: 'Remarques, bogues ou idées ? Ouvrez une « issue » sur GitHub', de: 'Anmerkungen, Fehler oder Ideen? Eröffnen Sie ein Issue auf GitHub', it: 'Commenti, errori o idee? Apri una «issue» su GitHub' },
+  capMax: { en: 'Capacitor maximum', fr: 'Capacité maximale', de: 'Maximale Kapazität', it: 'Capacità massima' },
+  noValidNeed: { en: 'At {flow:g} MHz the best loop would need {c} pF, but your capacitor maximum is {cmax:g} pF.', fr: 'À {flow:g} MHz, la meilleure boucle demanderait {c} pF, mais votre capacité maximale est de {cmax:g} pF.', de: 'Bei {flow:g} MHz bräuchte die beste Loop {c} pF, Ihre maximale Kapazität beträgt aber {cmax:g} pF.', it: 'A {flow:g} MHz la loop migliore richiederebbe {c} pF, ma la tua capacità massima è {cmax:g} pF.' },
+  tryIntro: { en: 'What you can change:', fr: 'Ce que vous pouvez modifier :', de: 'Was Sie ändern können:', it: 'Cosa puoi cambiare:' },
+  tryCapMax: { en: '• Capacitor maximum: use a capacitor that reaches at least {c} pF.', fr: '• Capacité maximale : prenez un condensateur qui monte au moins à {c} pF.', de: '• Maximale Kapazität: einen Kondensator verwenden, der mindestens {c} pF erreicht.', it: '• Capacità massima: usa un condensatore che arrivi ad almeno {c} pF.' },
+  tryHighest: { en: '• Highest band: with {band} as highest band it works ({diam:.3f} m loop, {eff:pct}% on {freq:g} MHz).', fr: '• Bande la plus haute : avec {band} comme bande la plus haute, cela fonctionne (boucle de {diam:.3f} m, {eff:pct} % à {freq:g} MHz).', de: '• Höchstes Band: mit {band} als höchstem Band funktioniert es (Loop {diam:.3f} m, {eff:pct} % bei {freq:g} MHz).', it: '• Banda più alta: con {band} come banda più alta funziona (loop da {diam:.3f} m, {eff:pct}% a {freq:g} MHz).' },
+  tryCapMin: { en: '• Capacitor minimum: for this highest band it must be at most {c} pF.', fr: '• Capacité minimale : pour cette bande la plus haute, elle doit être d’au plus {c} pF.', de: '• Minimale Kapazität: für dieses höchste Band höchstens {c} pF.', it: '• Capacità minima: per questa banda più alta al massimo {c} pF.' },
+  unlimited: { en: 'unlimited', fr: 'illimité', de: 'unbegrenzt', it: 'illimitato' },
+  noLimit: { en: 'no limit', fr: 'sans limite', de: 'ohne Limit', it: 'nessun limite' },
+  warnCapMax: { en: '⚠ On {flow:g} MHz the loop needs {c} pF, above your capacitor maximum of {cmax:g} pF: it cannot be tuned there.', fr: '⚠ Sur {flow:g} MHz, la boucle demande {c} pF, plus que la capacité maximale de {cmax:g} pF : elle ne peut pas y être accordée.', de: '⚠ Auf {flow:g} MHz braucht die Loop {c} pF, mehr als die maximale Kapazität von {cmax:g} pF: Dort ist sie nicht abstimmbar.', it: '⚠ Su {flow:g} MHz la loop richiede {c} pF, più della capacità massima di {cmax:g} pF: non può essere accordata.' },
+  tradeTab: { en: 'Design trade-offs', fr: 'Compromis de conception', de: 'Entwurfs-Kompromisse', it: 'Compromessi di progetto' },
+  tradeIntro: { en: 'Covering more bands means a smaller loop and lower efficiency. For your lowest band, the app designs the best loop for each possible highest band, so you can see what you gain by giving up the top bands.', fr: 'Couvrir plus de bandes impose une boucle plus petite et un rendement plus faible. Pour votre bande la plus basse, l’application conçoit la meilleure boucle pour chaque bande la plus haute possible : vous voyez ce que vous gagnez en renonçant aux bandes hautes.', de: 'Je mehr Bänder, desto kleiner die Loop und desto geringer der Wirkungsgrad. Für Ihr tiefstes Band entwirft die App die beste Loop für jedes mögliche höchste Band. So sehen Sie, was Sie durch den Verzicht auf die oberen Bänder gewinnen.', it: 'Coprire più bande significa una loop più piccola e un’efficienza più bassa. Per la tua banda più bassa, l’app progetta la loop migliore per ogni possibile banda più alta, così vedi cosa guadagni rinunciando alle bande alte.' },
+  tradeUsing: { en: 'Limits used: capacitor minimum {cmin:g} pF, maximum {cmax}, {material}, tube up to {tube:g} mm, other loss {loss:g} mΩ, maximum circumference {frac} λ, {power:g} W.', fr: 'Limites utilisées : condensateur minimum {cmin:g} pF, maximum {cmax}, {material}, tube jusqu’à {tube:g} mm, autres pertes {loss:g} mΩ, circonférence maximale {frac} λ, {power:g} W.', de: 'Verwendete Grenzen: Kondensator minimal {cmin:g} pF, maximal {cmax}, {material}, Rohr bis {tube:g} mm, sonstige Verluste {loss:g} mΩ, maximaler Umfang {frac} λ, {power:g} W.', it: 'Limiti usati: condensatore minimo {cmin:g} pF, massimo {cmax}, {material}, tubo fino a {tube:g} mm, altre perdite {loss:g} mΩ, circonferenza massima {frac} λ, {power:g} W.' },
+  tradeEmpty: { en: 'Press “{button}” first: this tab compares alternatives to your design.', fr: 'Appuyez d’abord sur « {button} » : cet onglet compare des variantes de votre conception.', de: 'Drücken Sie zuerst „{button}“: Dieser Reiter vergleicht Alternativen zu Ihrem Entwurf.', it: 'Premi prima «{button}»: questa scheda confronta alternative al tuo progetto.' },
+  tradeEffTitle: { en: 'Efficiency by frequency', fr: 'Rendement selon la fréquence', de: 'Wirkungsgrad über der Frequenz', it: 'Efficienza in funzione della frequenza' },
+  tradeDiamTitle: { en: 'Efficiency on the lowest band by loop diameter', fr: 'Rendement sur la bande la plus basse selon le diamètre', de: 'Wirkungsgrad auf dem tiefsten Band je Loop-Durchmesser', it: 'Efficienza sulla banda più bassa in base al diametro' },
+  tradeMatrixTitle: { en: 'Efficiency by band', fr: 'Rendement par bande', de: 'Wirkungsgrad je Band', it: 'Efficienza per banda' },
+  tradeTableTitle: { en: 'The alternatives in detail', fr: 'Les variantes en détail', de: 'Die Varianten im Detail', it: 'Le alternative in dettaglio' },
+  tradeCols: { en: ['Coverage', 'Loop Ø (cm)', 'Tube (mm)', 'Conductor length (m)', 'Capacitance (pF)', 'Efficiency, lowest band', 'Peak voltage (kV)', 'Limited by'], fr: ['Couverture', 'Ø boucle (cm)', 'Tube (mm)', 'Longueur du conducteur (m)', 'Capacité (pF)', 'Rendement, bande la plus basse', 'Tension de crête (kV)', 'Limité par'], de: ['Abdeckung', 'Loop-Ø (cm)', 'Rohr (mm)', 'Leiterlänge (m)', 'Kapazität (pF)', 'Wirkungsgrad, tiefstes Band', 'Spitzenspannung (kV)', 'Begrenzt durch'], it: ['Copertura', 'Ø loop (cm)', 'Tubo (mm)', 'Lunghezza conduttore (m)', 'Capacità (pF)', 'Efficienza, banda più bassa', 'Tensione di picco (kV)', 'Limitato da'] },
+  tradeLimit: { en: ['capacitor minimum', 'maximum circumference', 'size limit'], fr: ['capacité minimale', 'circonférence maximale', 'limite de taille'], de: ['minimale Kapazität', 'maximaler Umfang', 'Größenlimit'], it: ['capacità minima', 'circonferenza massima', 'limite dimensionale'] },
+  tradeOnly: { en: '{band} only', fr: '{band} seule', de: 'nur {band}', it: 'solo {band}' },
+  tradeInfeasible: { en: 'No valid loop within your limits', fr: 'Aucune boucle valable avec vos limites', de: 'Keine gültige Loop innerhalb Ihrer Grenzen', it: 'Nessuna loop valida entro i tuoi limiti' },
+  tradeInfeasibleCap: { en: 'Needs more than {cmax:g} pF on the lowest band', fr: 'Demande plus de {cmax:g} pF sur la bande la plus basse', de: 'Benötigt mehr als {cmax:g} pF auf dem tiefsten Band', it: 'Richiede più di {cmax:g} pF sulla banda più bassa' },
+  tradeScale: { en: 'Colours: red below 15 %, orange 15–35 %, light green 35–50 %, dark green above 50 %, grey = band not covered. They are only a visual aid, not a verdict on whether an antenna is suitable.', fr: 'Couleurs : rouge sous 15 %, orange 15–35 %, vert clair 35–50 %, vert foncé au-dessus de 50 %, gris = bande non couverte. Ce n’est qu’une aide visuelle, pas un verdict sur l’utilité d’une antenne.', de: 'Farben: rot unter 15 %, orange 15–35 %, hellgrün 35–50 %, dunkelgrün über 50 %, grau = Band nicht abgedeckt. Sie sind nur eine optische Hilfe, kein Urteil darüber, ob eine Antenne geeignet ist.', it: 'Colori: rosso sotto il 15 %, arancione 15–35 %, verde chiaro 35–50 %, verde scuro sopra il 50 %, grigio = banda non coperta. Sono solo un aiuto visivo, non un giudizio sull’idoneità di un’antenna.' },
+  tradeNote: { en: 'Theoretical estimates from the smooth-conductor model. Dashed curve: beyond the 0.1 λ small-loop guideline, so less reliable.', fr: 'Estimations théoriques tirées du modèle de conducteur lisse. Trait pointillé : au-delà de la règle de petite boucle (0,1 λ), donc moins fiable.', de: 'Theoretische Schätzungen aus dem Glattleiter-Modell. Gestrichelt: jenseits der Kleinloop-Faustregel (0,1 λ), daher weniger zuverlässig.', it: 'Stime teoriche dal modello a conduttore liscio. Tratteggio: oltre la regola per loop piccole (0,1 λ), quindi meno affidabile.' },
+  tradeNotCovered: { en: 'not covered', fr: 'non couverte', de: 'nicht abgedeckt', it: 'non coperta' },
   analyseThis: { en: 'Fine-tune this loop in Analyse mode →', fr: 'Affiner cette loop en mode Analyse →', de: 'Diese Loop im Analysemodus anpassen →', it: 'Rifinisci questa loop in modalità Analisi →' },
   analyseThisHint: { en: 'Opens “Analyse my loop” with these dimensions, so you can change them (round the diameter, try another tube…).', fr: 'Ouvre « Analyser ma loop » avec ces dimensions pour les modifier (arrondir le diamètre, essayer un autre tube…).', de: 'Öffnet „Meine Loop analysieren“ mit diesen Maßen, um sie zu ändern (Durchmesser runden, anderes Rohr testen …).', it: 'Apre «Analizza la mia loop» con queste dimensioni per modificarle (arrotondare il diametro, provare un altro tubo…).' },
   highestBand: { en: 'Highest band', fr: 'Bande la plus haute', de: 'Höchstes Band', it: 'Banda più alta' },
@@ -172,7 +197,7 @@ function readNumber(el) {
 
 /** Number fields that matter for the current mode and options. */
 function activeNumberFields() {
-  const ids = ['cap-min', 'loss', 'power'];
+  const ids = ['cap-min', 'cap-max', 'loss', 'power'];
   if (state.mode === 'analyse') ids.push('loop-diameter', 'tube-diameter');
   else {
     if ($('size-limit').checked) ids.push('max-diameter');
@@ -189,8 +214,11 @@ function checkInputs() {
   let message = null;
   for (const el of document.querySelectorAll('.form input[type="number"]')) el.classList.remove('invalid');
   for (const el of activeNumberFields()) {
+    if (el.id === 'cap-max' && el.value.trim() === '') continue; // optional: empty means no limit
     const v = Number(el.value);
-    const lo = parseFloat(el.min), hi = parseFloat(el.max);
+    let lo = parseFloat(el.min);
+    const hi = parseFloat(el.max);
+    if (el.id === 'cap-max') lo = Math.max(lo, readNumber($('cap-min'))); // the maximum can't be below the minimum
     if (el.value.trim() !== '' && Number.isFinite(v) && v >= lo && v <= hi) continue;
     el.classList.add('invalid');
     if (message === null) {
@@ -203,6 +231,7 @@ function checkInputs() {
   $('result').textContent = message;
   $('analyse-this').hidden = true;
   $('chart-page').classList.add('stale');
+  $('trade-content').classList.add('stale');
   return false;
 }
 
@@ -251,7 +280,7 @@ function init() {
   for (const id of ['frequency', 'highest', 'max-circ', 'size-limit', 'max-tube']) {
     $(id).addEventListener('change', inputChanged);
   }
-  for (const id of ['cap-min', 'max-diameter', 'custom-tube', 'loss', 'loop-diameter', 'tube-diameter']) onNumberEdit($(id), inputChanged);
+  for (const id of ['cap-min', 'cap-max', 'max-diameter', 'custom-tube', 'loss', 'loop-diameter', 'tube-diameter']) onNumberEdit($(id), inputChanged);
   // Power only affects the capacitor voltage, never the best design: redraw without searching.
   onNumberEdit($('power'), () => { if (checkInputs()) redraw(); });
   $('find').addEventListener('click', () => {
@@ -352,6 +381,8 @@ function updateLanguage() {
   ui('maxCircOptions').forEach((text, i) => { $('max-circ').options[i].text = text; });
   $('max-circ-info').title = t('why');
   $('lbl-cap-min').textContent = ui('capMin');
+  $('lbl-cap-max').textContent = ui('capMax');
+  $('cap-max').placeholder = ui('noLimit');
   $('cap-min-info').title = ui('capMinInfo')[0];
   $('cap-min-info').setAttribute('aria-label', ui('capMinInfo')[0]);
   $('legend-cap-low').textContent = ui('legendCapLow');
@@ -380,6 +411,7 @@ function updateLanguage() {
   $('chart-title').textContent = t('title');
   $('description').textContent = t('description');
   $('tabbtn-chart').textContent = ui('chartTab');
+  $('tabbtn-trade').textContent = ui('tradeTab');
   const bw = BW_TEXT[lang()];
   $('tabbtn-bw').textContent = bw[0];
   $('lbl-swr').textContent = bw[1];
@@ -409,8 +441,10 @@ function updateLanguage() {
 function redraw() {
   if (!checkInputs()) return;
   if (state.mode === 'analyse') { analyse(); return; }
-  if (state.design) { showDesignResult(); return; }
-  clearResults(state.comparison ? t('no_valid') : ui('initial')); // searched before but nothing fitted
+  if (state.design) showDesignResult();
+  else if (state.comparison) { const info = noValidInfo(); clearResults(`${info.title}\n${info.lines.join('\n')}`, info); } // searched before but nothing fitted
+  else clearResults(ui('initial'));
+  drawTradeoffs();
 }
 
 /** Any design input changed: re-run the search if a design is already shown. */
@@ -441,13 +475,16 @@ function inputChanged() {
   else redraw(); // clears an earlier input message
 }
 
-function clearResults(message) {
+function clearResults(message, noValid) {
   state.shown = null;
   $('result').textContent = message;
   $('analyse-this').hidden = true;
   $('chart-page').hidden = true;
   $('empty').hidden = false;
   $('description').hidden = !$('empty').hidden;
+  $('empty-title').textContent = noValid ? noValid.title : ui('emptyTitle');
+  $('empty-description').textContent = noValid ? noValid.lines.join('\n') : ui('emptyDesc');
+  $('empty-description').classList.toggle('no-valid', Boolean(noValid));
   $('empty-lang').appendChild(document.querySelector('.lang-select'));
   $('step4').parentElement.classList.toggle('pending', true);
   drawSchematic(null);
@@ -458,6 +495,7 @@ function clearResults(message) {
 function setMode(mode) {
   state.mode = mode;
   document.body.classList.toggle('mode-analyse', mode === 'analyse');
+  if (mode === 'analyse' && !$('tab-trade').hidden) showTab('tab-chart'); // the trade-offs tab belongs to Design mode
   document.querySelectorAll('[data-mode]').forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
   updateLanguage(); // sets heading/intro for the mode and redraws
   // Band, material or loss may have changed while analysing: search again with the current inputs.
@@ -477,6 +515,8 @@ function analyse() {
   if (freq > upperFreq) warnings.push(ui('warnBeyond'));
   if (!(capHigh > 0)) warnings.push(`⚠ ${g(fHigh)} MHz: ${ui('legendDash')}`);
   else if (capHigh < cMin) warnings.push(fmt(ui('warnCapMin'), { fhigh: fHigh, c: pf(capHigh), cmin: cMin }));
+  const needLow = design.capacitance[0];
+  if (needLow > capMaxValue()) warnings.push(fmt(ui('warnCapMax'), { flow: freq, c: pf(needLow), cmax: capMaxValue() }));
   if (diameter < 10 * tube / 1000) warnings.push(ui('warnThick'));
   $('result').textContent = fmt(ui('analyseResult'), {
     diameter, tube, freq, eff: design.efficiency[0], limit: upperFreq,
@@ -513,7 +553,9 @@ function findDesign() {
   state.comparison = { unrestricted: result.unrestricted };
   if (result.best === null) {
     state.design = null;
-    clearResults(t('no_valid') + '\n' + ui('noValidHint')); // don't leave a stale design on screen
+    const info = noValidInfo();
+    clearResults(`${info.title}\n${info.lines.join('\n')}`, info); // don't leave a stale design on screen
+    drawTradeoffs();
     return;
   }
   state.design = [result.best.diameter, result.best.tube];
@@ -529,10 +571,11 @@ function findDesign() {
     }
   }
   showDesignResult();
+  drawTradeoffs();
 }
 
 /** The best loop (and the best without a size limit) for a band range, with the other inputs from the form. */
-function searchDesign(freq, fHigh, cMin) {
+function searchDesign(freq, fHigh, cMin, cMaxOverride) {
   const material = Number($('material').value);
   const conductivity = CONDUCTIVITY[material];
   const loss = readNumber($('loss'));
@@ -550,6 +593,10 @@ function searchDesign(freq, fHigh, cMin) {
     } catch { return false; }
   };
 
+  // Optional capacitor maximum: the loop needs its largest capacitance at the bottom of the lowest band.
+  const cMax = cMaxOverride === undefined ? capMaxValue() : cMaxOverride;
+  let capMaxHit = false;
+
   const bestFor = (maximum, sizeLimited) => {
     let best = null;
     const upper = Math.min(maximum, quarterLimit);
@@ -566,7 +613,10 @@ function searchDesign(freq, fHigh, cMin) {
         diameter = lo;
         reason = 'cap';
       }
-      const eff = calculate(diameter, tube, conductivity, loss, [freq]).efficiency[0];
+      const atLowest = calculate(diameter, tube, conductivity, loss, [freq]);
+      // A bigger loop needs less capacitance, so if the best loop still needs more than the maximum, no smaller one can work.
+      if (atLowest.capacitance[0] > cMax) { capMaxHit = true; continue; }
+      const eff = atLowest.efficiency[0];
       if (best === null || eff > best.eff) best = { eff, diameter, tube, reason };
     }
     return best;
@@ -575,7 +625,51 @@ function searchDesign(freq, fHigh, cMin) {
   const limited = $('size-limit').checked;
   const best = limited ? bestFor(readNumber($('max-diameter')), true) : bestFor(Infinity, false);
   const unrestricted = limited ? bestFor(Infinity, false) : best;
-  return { best, unrestricted };
+  return { best, unrestricted, capMaxHit, tubes, limit, quarterLimit };
+}
+
+/** Why no loop fits and what to change: { title, lines }. Used in the summary and in the main panel. */
+function noValidInfo() {
+  const { freq, fHigh, cMin } = tuningInputs();
+  const material = Number($('material').value);
+  const conductivity = CONDUCTIVITY[material];
+  const loss = readNumber($('loss'));
+  const cMax = capMaxValue();
+  const advice = [];
+  const intro = [];
+
+  const free = searchDesign(freq, fHigh, cMin, Infinity); // the same search without the capacitor maximum
+  if (free.best) {
+    // It would work with a bigger capacitor: say how big.
+    const need = Math.ceil(calculate(free.best.diameter, free.best.tube, conductivity, loss, [freq]).capacitance[0]);
+    intro.push(fmt(ui('noValidNeed'), { flow: freq, c: need, cmax: cMax }));
+    advice.push(fmt(ui('tryCapMax'), { c: need }));
+  } else {
+    // Even the smallest loop can't be tuned on the highest band: the capacitor minimum must be lower.
+    let most = 0;
+    for (const tube of free.tubes) {
+      try { most = Math.max(most, calculate(Math.max(0.04, tube / 100), tube, conductivity, loss, [fHigh]).capacitance[0]); } catch { /* skip */ }
+    }
+    if (most > 0 && most < cMin) advice.push(fmt(ui('tryCapMin'), { c: Math.floor(most) }));
+  }
+
+  // The largest highest band that does work with the current limits (skipping absurd results: under 0.1 % is not a real suggestion).
+  const i = BANDS.findIndex((b) => b[1] === parseFloat($('highest').value));
+  for (let k = i - 1; k >= 0 && BANDS[k][1] >= freq; k--) {
+    const alt = searchDesign(freq, BANDS[k][2], cMin).best;
+    if (alt && alt.eff >= 0.1) { advice.push(fmt(ui('tryHighest'), { band: BANDS[k][0], diam: alt.diameter, eff: alt.eff, freq })); break; }
+  }
+
+  const lines = [...intro];
+  if (advice.length) lines.push(ui('tryIntro'), ...advice);
+  else lines.push(ui('noValidHint'));
+  return { title: t('no_valid'), lines };
+}
+
+/** Optional capacitor maximum (pF): empty means no limit. */
+function capMaxValue() {
+  const v = parseFloat($('cap-max').value);
+  return Number.isFinite(v) ? v : Infinity;
 }
 
 function showDesignResult() {
@@ -975,6 +1069,7 @@ function reportInputs() {
     let value;
     if (input.tagName === 'SELECT') value = input.selectedOptions[0].text;
     else if (input.type === 'checkbox') value = input.checked ? r.yes : r.no;
+    else if (input.id === 'cap-max' && input.value.trim() === '') value = ui('noLimit');
     else value = `${input.value} ${input.nextElementSibling ? input.nextElementSibling.textContent : ''}`.trim();
     rows.push([label.textContent, value]);
   }
@@ -1001,8 +1096,11 @@ async function printReport() {
   const activeTab = document.querySelector('.tab.active').dataset.tab;
   for (const id of ['tab-chart', 'tab-bw']) $(id).hidden = false;
   $('tab-theory').hidden = true;
+  const includeTrade = state.mode === 'design' && Boolean(state.comparison); // the trade-offs page belongs to Design mode
+  $('tab-trade').hidden = !includeTrade;
   document.body.classList.add('printing');
   const sizes = { 'plot-eff': 380, 'plot-voltage': 200, 'plot-bw': 240, 'plot-s11': 300 };
+  if (includeTrade) Object.assign(sizes, { 'plot-trade-eff': 430, 'plot-trade-diam': 260 });
   await Promise.all(Object.entries(sizes).map(([id, height]) =>
     Plotly.relayout(id, { ...PRINT_LAYOUT, width: 700, height })));
   // The S11 SWR lines and labels are light grey / white on screen: darken them for paper.
@@ -1011,6 +1109,16 @@ async function printReport() {
   (s11.layout.shapes || []).forEach((_, i) => { dark[`shapes[${i}].line.color`] = '#555555'; });
   (s11.layout.annotations || []).forEach((_, i) => { dark[`annotations[${i}].font.color`] = '#333333'; });
   await Plotly.relayout(s11, dark);
+  if (includeTrade) {
+    // Band shading and labels, and the diameter-plot labels, are light on screen: darken them for paper.
+    const trade = $('plot-trade-eff');
+    const paper = {};
+    (trade.layout.shapes || []).forEach((_, i) => { paper[`shapes[${i}].fillcolor`] = 'rgba(80,80,80,0.08)'; });
+    (trade.layout.annotations || []).forEach((_, i) => { paper[`annotations[${i}].font.color`] = '#444444'; });
+    paper['legend.y'] = -0.32; // keep the legend clear of the axis title on the shorter paper plot
+    await Plotly.relayout(trade, paper);
+    await Plotly.restyle('plot-trade-diam', { 'textfont.color': '#333333' });
+  }
 
   const title = document.title;
   document.title = `MLA report ${state.shown[0].toFixed(3)} m ${g(state.shown[1])} mm`; // suggested PDF file name
@@ -1021,6 +1129,185 @@ async function printReport() {
   document.body.classList.remove('printing');
   showTab(activeTab);
   redraw();
+}
+
+
+// ---------- design trade-offs ----------
+// For the lowest band, designs the best loop for every possible highest band (reusing searchDesign),
+// so the user can see what is gained in efficiency by giving up the top bands.
+
+const TRADE_COLORS = ['#5fe3da', '#ffc36d', '#b79aff', '#ff80ae', '#8fd16f', '#6ba8ff', '#f59e0b', '#e879f9', '#a3e635', '#fb7185', '#38bdf8', '#fbbf24', '#c084fc'];
+const TRADE_REASONS = { cap: 0, quarter: 1, size: 2 };
+
+/** Cell colours for an efficiency in %: [background, text]. A visual aid only. */
+function tradeCellStyle(eff) {
+  if (eff < 15) return ['#b91c1c', '#ffffff'];
+  if (eff < 35) return ['#d97706', '#1a1204'];
+  if (eff < 50) return ['#a3e635', '#14200a'];
+  return ['#15803d', '#ffffff'];
+}
+
+/** "20–10 m", or "20 m only" when a single band is covered. */
+function tradeLabel(low, high) {
+  return low === high ? fmt(ui('tradeOnly'), { band: low[0] }) : `${low[0].replace(/ m$/, '')}–${high[0]}`;
+}
+
+/** One optimised loop per possible highest band, widest coverage first. Infeasible ones are kept and marked. */
+function computeTradeoffs() {
+  const { freq, cMin } = tuningInputs();
+  const highStart = parseFloat($('highest').value);
+  const material = Number($('material').value);
+  const conductivity = CONDUCTIVITY[material];
+  const loss = readNumber($('loss'));
+  const power = readNumber($('power'));
+  const low = BANDS.find((b) => b[1] === freq);
+  const bandsAll = BANDS.filter((b) => b[1] >= freq && b[1] <= highStart);
+  const configs = [];
+  let limit = null;
+  for (const high of [...bandsAll].reverse()) {
+    const covered = bandsAll.filter((b) => b[1] <= high[1]);
+    const fTop = high[2];
+    const search = searchDesign(freq, fTop, cMin);
+    limit = search.limit;
+    const cfg = { low, high, covered, fTop, label: tradeLabel(low, high), color: TRADE_COLORS[configs.length % TRADE_COLORS.length] };
+    configs.push(cfg);
+    if (!search.best) { cfg.infeasible = search.capMaxHit ? 'cap' : 'generic'; continue; }
+    const { diameter, tube, reason } = search.best;
+    Object.assign(cfg, { diameter, tube, reason, length: Math.PI * diameter });
+
+    // Efficiency at the start of every covered band, and the largest peak capacitor voltage at the band edges.
+    const starts = calculate(diameter, tube, conductivity, loss, covered.map((b) => b[1]));
+    cfg.effByBand = Array.from(starts.efficiency);
+    cfg.effLow = cfg.effByBand[0];
+    const edges = covered.flatMap((b) => [b[1], b[2]]);
+    const atEdges = calculate(diameter, tube, conductivity, loss, edges);
+    cfg.peakKv = Math.max(...edges.map((f, i) => {
+      const resistance = atEdges.radiation[i] * 100 / atEdges.efficiency[i];
+      return Math.sqrt(power / resistance) * (2 * Math.PI * f * 1e6 * atEdges.inductance) * Math.SQRT2 / 1000;
+    }));
+    cfg.capMax = starts.capacitance[0]; // largest capacitance: bottom of the lowest band
+    cfg.capMin = calculate(diameter, tube, conductivity, loss, [fTop]).capacitance[0];
+    cfg.upper = 0.1 * C0 / (starts.perimeter * 1e6); // small-loop guideline (0.1 λ), MHz
+    cfg.beyond = freq > cfg.upper * 1.0001;
+
+    // Continuous curve across the covered range.
+    const fs = linspace(freq, fTop, 160);
+    const curve = calculate(diameter, tube, conductivity, loss, fs);
+    cfg.curve = { f: fs, eff: Array.from(curve.efficiency), cap: Array.from(curve.capacitance) };
+  }
+  return { configs, bandsAll, limit, freq, cMin, power, material, loss, low };
+}
+
+function drawTradeoffs() {
+  if (state.mode !== 'design') return;
+  $('trade-intro').textContent = ui('tradeIntro');
+  const empty = !state.comparison; // no search yet
+  $('trade-empty').hidden = !empty;
+  $('trade-content').hidden = empty;
+  $('trade-using').hidden = empty;
+  if (empty) {
+    $('trade-empty').textContent = fmt(ui('tradeEmpty'), { button: t('button') });
+    Plotly.purge('plot-trade-eff');
+    Plotly.purge('plot-trade-diam');
+    return;
+  }
+  $('trade-content').classList.remove('stale');
+
+  const { configs, bandsAll, limit, freq, cMin, power, material, loss, low } = computeTradeoffs();
+  const ok = configs.filter((c) => !c.infeasible);
+  const cMax = capMaxValue();
+  $('trade-using').textContent = fmt(ui('tradeUsing'), {
+    cmin: cMin, cmax: cMax === Infinity ? ui('unlimited') : `${g(cMax)} pF`, material: (name => (lang() === 'de' ? name : name.toLowerCase()))(t(material === 0 ? 'copper' : 'aluminium')),
+    tube: limit, loss, frac: $('max-circ').value.replace('.', lang() === 'en' ? '.' : ','), power,
+  });
+  $('trade-print-title').textContent = ui('tradeTab');
+  $('trade-eff-title').textContent = ui('tradeEffTitle');
+  $('trade-diam-title').textContent = ui('tradeDiamTitle');
+  $('trade-matrix-title').textContent = ui('tradeMatrixTitle');
+  $('trade-table-title').textContent = ui('tradeTableTitle');
+  $('trade-scale').textContent = ui('tradeScale');
+  $('trade-note').textContent = ui('tradeNote');
+  const cols = ui('tradeCols');
+  const swatch = (c) => `<span class="swatch" style="background:${c.color} !important"></span>`;
+
+  // Plot 1: efficiency curves, one per configuration, dashed beyond the 0.1 λ guideline.
+  const hover = (c, i) => {
+    const f = c.curve.f[i], band = BANDS.find((b) => f >= b[1] && f <= b[2]);
+    return `<b>${c.label}</b>${band ? `<br>${band[0]}` : ''}<br>${g(parseFloat(f.toFixed(2)))} MHz<br>Ø ${localNumber((c.diameter * 100).toFixed(1))} cm<br>${pct(c.curve.eff[i])}% (${db(c.curve.eff[i])} dB)<br>${pf(c.curve.cap[i])} pF`;
+  };
+  const traces = [];
+  for (const c of ok) {
+    const n = c.curve.f.length;
+    const solid = c.curve.eff.map((e, i) => (c.curve.f[i] <= c.upper || (i > 0 && c.curve.f[i - 1] <= c.upper) ? e : null));
+    const dashed = c.curve.eff.map((e, i) => (c.curve.f[i] >= c.upper || (i < n - 1 && c.curve.f[i + 1] >= c.upper) ? e : null));
+    const hasSolid = solid.some((v) => v !== null);
+    const name = `Ø ${localNumber((c.diameter * 100).toFixed(1))} cm — ${c.label}`;
+    const text = c.curve.f.map((_, i) => hover(c, i));
+    const common = { x: c.curve.f, text, hovertemplate: '%{text}<extra></extra>', legendgroup: c.label, name, connectgaps: false };
+    traces.push({ ...common, y: solid, mode: 'lines', line: { color: c.color, width: 3 }, showlegend: hasSolid });
+    traces.push({ ...common, y: dashed, mode: 'lines', line: { color: c.color, width: 3, dash: 'dot' }, showlegend: !hasSolid });
+    traces.push({
+      x: c.covered.map((b) => b[1]), y: c.effByBand, mode: 'markers', legendgroup: c.label, showlegend: false,
+      marker: { size: 9, color: c.color, line: { color: '#ffffff', width: 1 } },
+      text: c.covered.map((b, i) => `<b>${c.label}</b><br>${b[0]}: ${pct(c.effByBand[i])}% (${db(c.effByBand[i])} dB)`),
+      hovertemplate: '%{text}<extra></extra>',
+    });
+  }
+  const topUser = bandsAll[bandsAll.length - 1][2];
+  const layout = baseLayout();
+  Object.assign(layout, {
+    hovermode: 'closest',
+    margin: { l: 60, r: 20, t: 34, b: 120 },
+    legend: { orientation: 'h', x: 0, y: -0.2, yanchor: 'top', bgcolor: 'rgba(0,0,0,0)' },
+    shapes: bandsAll.map((b) => ({ type: 'rect', xref: 'x', yref: 'paper', x0: b[1], x1: b[2], y0: 0, y1: 1, fillcolor: 'rgba(184,205,214,0.10)', line: { width: 0 }, layer: 'below' })),
+    annotations: bandsAll.map((b) => ({ x: (b[1] + b[2]) / 2, y: 1, xref: 'x', yref: 'paper', text: b[0], showarrow: false, yanchor: 'bottom', font: { size: 11, color: '#a5b8c5' } })),
+  });
+  Object.assign(layout.xaxis, { title: { text: `${t('frequency')} (MHz)` }, range: [freq * 0.8, topUser * 1.08] });
+  Object.assign(layout.yaxis, { title: { text: `${t('efficiency')} (%)` }, range: [0, 100] });
+  Plotly.react('plot-trade-eff', traces, layout, PLOT_CONFIG);
+
+  // Plot 2: efficiency on the lowest band against loop diameter, one marker per configuration.
+  const dLayout = baseLayout();
+  Object.assign(dLayout, { showlegend: false, hovermode: 'closest', margin: { l: 60, r: 20, t: 24, b: 50 } });
+  Object.assign(dLayout.xaxis, { title: { text: cols[1] } });
+  Object.assign(dLayout.yaxis, { title: { text: `${t('efficiency')} (%) — ${low[0]}` }, range: [0, 112] });
+  Plotly.react('plot-trade-diam', ok.length ? [{
+    x: ok.map((c) => c.diameter * 100), y: ok.map((c) => c.effLow),
+    mode: 'lines+markers+text', line: { color: '#5b6f7a', width: 1.5, dash: 'dot' },
+    marker: { size: 12, color: ok.map((c) => c.color), line: { color: '#ffffff', width: 1 } },
+    text: ok.map((c) => c.label), textposition: 'top center', textfont: { color: '#d3e3e8', size: 12 },
+    hovertext: ok.map((c) => `<b>${c.label}</b><br>Ø ${localNumber((c.diameter * 100).toFixed(1))} cm<br>${low[0]}: ${pct(c.effLow)}% (${db(c.effLow)} dB)`),
+    hovertemplate: '%{hovertext}<extra></extra>',
+  }] : [], dLayout, PLOT_CONFIG);
+
+  // Colour-coded matrix: configurations × bands.
+  let html = `<thead><tr><th>${cols[0]}</th><th>${cols[1]}</th>${bandsAll.map((b) => `<th>${b[0]}</th>`).join('')}</tr></thead><tbody>`;
+  for (const c of configs) {
+    html += `<tr><td class="cfg">${swatch(c)}${c.label}</td><td>${c.infeasible ? '—' : localNumber((c.diameter * 100).toFixed(1))}</td>`;
+    bandsAll.forEach((b, i) => {
+      if (c.infeasible || i >= c.covered.length) { html += `<td class="na" title="${ui('tradeNotCovered')}">—</td>`; return; }
+      const [bg, fg] = tradeCellStyle(c.effByBand[i]);
+      html += `<td class="eff" style="background:${bg} !important;color:${fg} !important">${pct(c.effByBand[i])}%</td>`;
+    });
+    html += '</tr>';
+  }
+  $('trade-matrix').innerHTML = html + '</tbody>';
+
+  // Detail table.
+  html = `<thead><tr>${cols.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>`;
+  for (const c of configs) {
+    html += `<tr><td class="cfg">${swatch(c)}${c.label}</td>`;
+    if (c.infeasible) {
+      const why = c.infeasible === 'cap' ? fmt(ui('tradeInfeasibleCap'), { cmax: cMax }) : ui('tradeInfeasible');
+      html += `<td class="infeasible" colspan="${cols.length - 1}">${why}</td></tr>`;
+      continue;
+    }
+    const warn = c.beyond ? ` <span title="${fmt(ui('warnOptimistic'), { freq })}">⚠</span>` : '';
+    html += [localNumber((c.diameter * 100).toFixed(1)), g(c.tube), localNumber(c.length.toFixed(2)), `${pf(c.capMin)}–${pf(c.capMax)}`,
+      `${pct(c.effLow)}% (${db(c.effLow)} dB)${warn}`, pct(c.peakKv), ui('tradeLimit')[TRADE_REASONS[c.reason]]]
+      .map((v) => `<td>${v}</td>`).join('') + '</tr>';
+  }
+  $('trade-table').innerHTML = html + '</tbody>';
 }
 
 applyTextCorrections();

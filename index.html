@@ -36,6 +36,9 @@
       <span class="label-with-info"><label for="cap-min" id="lbl-cap-min"></label><button type="button" class="info" id="cap-min-info">i</button></span>
       <div class="unit"><input type="number" id="cap-min" min="0" max="500" step="1" value="15"><span>pF</span></div>
 
+      <label for="cap-max" id="lbl-cap-max"></label>
+      <div class="unit"><input type="number" id="cap-max" min="1" max="100000" step="1" value=""><span>pF</span></div>
+
       <label for="loop-diameter" id="lbl-loop-diameter" class="analyse-only"></label>
       <div class="unit analyse-only"><input type="number" id="loop-diameter" min="0.05" max="30" step="0.01" value="1"><span>m</span></div>
 
@@ -110,6 +113,7 @@
     <div class="tabs" role="tablist">
       <button role="tab" class="tab active" data-tab="tab-chart" id="tabbtn-chart"></button>
       <button role="tab" class="tab" data-tab="tab-bw" id="tabbtn-bw"></button>
+      <button role="tab" class="tab design-only" data-tab="tab-trade" id="tabbtn-trade"></button>
       <button role="tab" class="tab" data-tab="tab-theory" id="tabbtn-theory"></button>
     </div>
 
@@ -183,6 +187,27 @@
             <button type="button" id="bw-info"></button>
             <button type="button" id="q-info"></button>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pane" id="tab-trade" hidden>
+      <div class="trade-page">
+        <h2 class="print-only" id="trade-print-title"></h2>
+        <p class="muted" id="trade-intro"></p>
+        <p class="muted small" id="trade-using"></p>
+        <p class="box" id="trade-empty" hidden></p>
+        <div id="trade-content" hidden>
+          <h3 id="trade-eff-title" class="section-title"></h3>
+          <div id="plot-trade-eff" class="plot plot-trade"></div>
+          <h3 id="trade-diam-title" class="section-title"></h3>
+          <div id="plot-trade-diam" class="plot plot-trade-small"></div>
+          <h3 id="trade-matrix-title" class="section-title"></h3>
+          <div class="table-wrap"><table id="trade-matrix"></table></div>
+          <p class="muted small" id="trade-scale"></p>
+          <h3 id="trade-table-title" class="section-title"></h3>
+          <div class="table-wrap"><table id="trade-table"></table></div>
+          <p class="muted small" id="trade-note"></p>
         </div>
       </div>
     </section>
